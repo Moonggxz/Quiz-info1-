@@ -3,7 +3,7 @@
 
 :root {
     --destaque: #2684ff;
-    --fundo-p: #c4c9ce;
+    --fundo-p: #d5dbe2a8;
     --fundo-sessao: aliceblue;
 }
 
@@ -46,7 +46,7 @@ header p {
     
 }
 
-.container > #generos{
+.container > #question-box{
     text-align: center;
     border-radius: 10px;
     padding: 15px;
@@ -55,32 +55,36 @@ header p {
     grid-area: 1 / 2;
 }
 
-#generos > h3 {
+#question-box > h3 {
+    margin: 10px;
     padding: 10px;
-    
-    
 }
 
-#generos > div {
+#question-box > div {
+    margin: 10px;
     padding: 15px;
 }
 
 #genero {
+    margin: 10px;
     padding: 10px;
 }
 
 .botao {
+    box-sizing: border-box;
+    margin: 10px;
+    background-color: var(--fundo-sessao);
     color: var(--destaque);
     font-weight: bolder;
-    background-color: var(--fundo-p);
     border: 1px solid black;
     border-radius: 5px;
-    padding: 5px;
+    padding: 10px;
     transition: padding 0.75s, background-color 1.2s;
 }
 
 .botao:hover {
     cursor: pointer;
-    background-color: var(--fundo-sessao);
-    padding: 10px;
+    background-color: var(--fundo-p);
+    padding: 12.5px;
 }
+
