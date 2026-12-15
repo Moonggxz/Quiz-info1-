@@ -1,7 +1,8 @@
 const contador = (item) => {
+    item.innerHTML = 'Começando <br>'
     for (let c = 1 ; c <= 3 ; c++) {
         setTimeout(function() {
-            item.innerHTML += (`Contagem de começo ${c} <br>`)
+            item.innerHTML += (`${c}  `)
         }, 500 * c)
     }
 }
@@ -10,49 +11,105 @@ const limpar = (item) => {
     item.innerHTML = ""
 }
 
+function terminarf() {
+            let acertos = 0
+            const p1 = document.getElementById('q1').value.toLowerCase().trim().replaceAll(' ','')
+            const p2 = document.getElementById('q2').value.toLowerCase().trim().replaceAll(' ','')
+            const p3 = document.getElementById('q3').value.toLowerCase().trim().replaceAll(' ','')
+            const p4 = document.getElementById('q4').value.toLowerCase().trim().replaceAll(' ','')
+            const p5 = document.getElementById('q5').value.toLowerCase().trim().replaceAll(' ','')
+            const p6 = document.getElementById('q6').value.toLowerCase().trim().replaceAll(' ','')
+
+
+            if (p1.length === 0 || p2.length === 0 || p3.length === 0 || p4.length === 0) {
+                alert('Preencha as respostas!')
+            } else {
+                if (p1 == 'it' || p1 == 'itacoisa') {
+                acertos += 1
+            } 
+
+            if (p2 == 'rosedawson' || 'rose' || 'dawson') {
+                acertos += 1
+            }
+
+            if (p3 == 'anakin' || 'anakinskywalker')
+                acertos += 1
+
+            }
+
+            if (p4 == 'simba') {
+                acertos += 1
+            }
+
+            if (p5 == 'anduril' || p5 == 'narsil') {
+                acertos += 1
+            }
+
+            if (p6 == 'hal9000') {
+                acertos += 1
+            }
+
+            console.log(acertos)
+
+        }
+
 function play() {
     let generos = document.querySelector('#generos')
     let genero = document.querySelector('#genero')
     let perguntas = document.querySelector('#perguntas')
 
+    let escolha = genero.value.trim().toLowerCase()
+
     if (genero.value.length == 0) {
         alert('Preencha o Campo do formulario')
         
-    } else if (genero.value.toLowerCase() == 'filme' || genero.value.toLowerCase() == 'filmes' ) {
+    } else if (escolha == 'filme' || escolha == 'filmes' ) {
         // Filme
         limpar(generos)
         limpar(perguntas)
         contador(perguntas)
+
         setTimeout(function() {
-            perguntas.innerHTML = 'Q1) Qual é o filme que fala de um palhaço assasino: <input type="text" name="q1" id="q1"> <br>'
-            perguntas.innerHTML += 'Q2) <br>'
-            perguntas.innerHTML += '<input type="button" value="Terminei o Quiz" class="botao">'
+            perguntas.innerHTML = '<div><label for="q1">Q1) Qual é o filme famoso que fala de um palhaço assasino?</label> <br> <input type="text" name="q1" id="q1"></div>'
+            
+            perguntas.innerHTML += '<div><label for="q2">Q2) Em Titanic, como se chama a personagem interpretada por Kate Winslet?</label> <br> <input type="text" name="q2" id="q2"></div>'
+
+            perguntas.innerHTML += '<div><label for="q3">Q3) Em Star Wars, quem é o pai de Luke Skywalker?</label> <br> <input type="text" name="q3" id="q3"></div>'
+
+            perguntas.innerHTML += '<div><label for="q4">Q4) Qual é o nome do leão protagonista do filme O Rei Leão?</label> <br> <input type="text" name="q4" id="q4"></div>'
+
+            perguntas.innerHTML += '<div><label for="q5">Q5) Em O Senhor dos Anéis, qual é o nome da espada quebrada que é reforjada para Aragorn?</label> <br> <input type="text" name="q5" id="q5"></div>'
+
+            perguntas.innerHTML += '<div><label for="q6">Q6) Qual é o nome do computador com inteligência artificial que se rebela no filme 2001: Uma Odisseia no Espaço?</label> <br> <input type="text" name="q6" id="q6"></div>'
+
+
+            perguntas.innerHTML += '<input type="button" value="Terminei o Quiz" class="botao" id="terminou" onclick = "terminarf()" >'
+
         }, 2000)
 
         
-        
 
-    
-    } else if(genero.value.toLowerCase() == 'anime' || genero.value.toLoweCase() == 'animes' ) {
+           
+    } else if(escolha == 'anime' || escolha == 'animes' ) {
         // Anime
         limpar(generos)
         limpar(perguntas)
         contador(perguntas)
 
-    } else if(genero.value.toLowerCase() == 'desenho' || genero.value.toLowerCase() == 'desenhos') {
+    } else if(escolha == 'desenho' || escolha == 'desenhos') {
         // Desenho
         limpar(generos)
         limpar(perguntas)
         contador(perguntas)
 
-    } else if(genero.value.toLowerCase() == 'matematica' ) {
+    } else if(escolha == 'matematica' ) {
         // Matematica
         limpar(generos)
         limpar(perguntas)
         contador(perguntas)
 
 
-    } else if(genero.value.toLowerCase() == 'serie' || genero.value.toLoweCase() == 'series') {
+    } else if(escolha == 'serie' || escolha == 'series') {
         // Serie
         limpar(generos)
         limpar(perguntas)
@@ -62,6 +119,6 @@ function play() {
 
     } else {
         perguntas.innerHTML  = `Gênero: <strong>${genero.value}</strong> Não é uma resposta valida!`
-    }
+    }   
 } 
 
