@@ -73,19 +73,19 @@ header p {
 .botao {
     box-sizing: border-box;
     margin: 10px;
-    background-color: var(--fundo-sessao);
+    background: transparent;
     color: var(--destaque);
     font-weight: bolder;
     border: 1px solid black;
     border-radius: 5px;
-    padding: 10px;
-    transition: padding 0.75s, background-color 1.2s;
+    height: 40px;
+    width: 165.5px;
+    transition: 1s;
 }
 
 .botao:hover {
     cursor: pointer;
     background-color: var(--fundo-p);
-    padding: 12.5px;
 }
 
 #perguntas div{
@@ -103,4 +103,31 @@ header p {
     background: transparent;
     font-weight: bold;
     text-align: center;
+}
+
+#perguntas #imagemfilme {
+    border-radius: 5px;
+    margin: 0px auto 20px auto;
+}
+
+@media screen and (max-width:768px) {
+    header h1 {
+        font-size: 1.4em;
+    }
+
+    .container {
+        margin-top: 10;
+        grid-template-columns: auto 90vw auto;
+    }
+
+    #perguntas label {
+        font-size: 0.85em;
+    }
+    
+
+    #perguntas input[type=text] {
+        width: 100px;
+        height: 45px;
+    }
+
 }
