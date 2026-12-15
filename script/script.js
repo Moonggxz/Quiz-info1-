@@ -32,6 +32,7 @@ function play() {
         
         
 
+    
     } else if(genero.value.toLowerCase() == 'anime' || genero.value.toLoweCase() == 'animes' ) {
         // Anime
         limpar(generos)
