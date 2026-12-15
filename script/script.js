@@ -13,6 +13,10 @@ const limpar = (item) => {
     item.innerHTML = ""
 }
 
+const formatar = (item) => {
+    item.value.toLowerCase().trim().replaceAll(' ','')
+}
+
 function terminarf() {
             let acertos = 0
             const p1 = document.getElementById('q1').value.toLowerCase().trim().replaceAll(' ','')
@@ -141,8 +145,6 @@ function play() {
         }, 2000)
 
         
-
-           
     } else if(escolha == 'anime' || escolha == 'animes' ) {
         // Anime
         limpar(generos)
@@ -167,8 +169,6 @@ function play() {
         limpar(generos)
         limpar(perguntas)
         contador(perguntas)
-
-
 
     } else {
         perguntas.innerHTML  = `Gênero: <strong>${genero.value}</strong> Não é uma resposta valida!`
