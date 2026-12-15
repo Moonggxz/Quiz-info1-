@@ -1,3 +1,5 @@
+let perguntas = document.querySelector('#perguntas')
+
 const contador = (item) => {
     item.innerHTML = 'Começando <br>'
     for (let c = 1 ; c <= 3 ; c++) {
@@ -35,7 +37,7 @@ function terminarf() {
                 acertos += 1
             }
 
-            if (p3 === 'anakin' || p3 === 'anakinskywalker')
+            if (p3 === 'anakin' || p3 === 'anakinskywalker') {
                 acertos += 1
             }
 
@@ -63,6 +65,28 @@ function terminarf() {
                 acertos += 1
             }
 
+            perguntas.innerHTML = 'Calculando resultado...'
+
+            setTimeout(function() {
+                perguntas.innerHTML = ''
+                perguntas.innerHTML = `<div>Você acertou ${acertos}/9</div>`
+                if (acertos < 3) {
+                    perguntas.innerHTML += 'Tu não acertou basicamente quase nada'
+                } else if (acertos >= 3 && acertos <= 5) {
+                    perguntas.innerHTML += 'Quase foi bom' 
+                } else if (acertos >= 6 && acertos < 9) {
+                    perguntas.innerHTML += 'Por pouco :/'
+                } else {
+                    perguntas.innerHTML += 'Acertou 9/9 parabeins intelecto angelical'
+                }
+
+            }, 1000)
+
+
+        }
+
+            
+
             console.log(acertos)
 
         }
@@ -70,7 +94,7 @@ function terminarf() {
 function play() {
     let generos = document.querySelector('#generos')
     let genero = document.querySelector('#genero')
-    let perguntas = document.querySelector('#perguntas')
+    
     const imgfilme = document.createElement('img')
     imgfilme.setAttribute('id', 'imagemfilme')
     imgfilme.src = '../imagens/imagem-filme.png'
