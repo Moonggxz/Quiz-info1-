@@ -89,9 +89,6 @@ function terminarf() {
 
         }
 
-            
-
-            console.log(acertos)
 
         }
 
@@ -138,7 +135,6 @@ function play() {
             perguntas.innerHTML += '<div><label for="q8">Q8) Em Clube da Luta, qual é o nome do personagem interpretado por Brad Pitt?</label> <br> <input type="text" name="q8" id="q8"></div>'
 
             perguntas.innerHTML += '<div><label for="q9">Q9) Em A Origem (Inception), qual objeto Cobb gira para saber se está sonhando?</label> <br> <input type="text" name="q9" id="q9"></div>'
-
 
             perguntas.innerHTML += '<input type="button" value="Terminei o Quiz" class="botao" id="terminou" onclick = "terminarf()" >'
 
